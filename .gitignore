@@ -7,3 +7,5 @@ Thumbs.db
 .wrangler/
 .env
 _mobile-test.html
+painel-config.json
+data/

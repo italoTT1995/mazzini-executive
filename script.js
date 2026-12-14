@@ -121,6 +121,16 @@
       }
     });
 
+    /* envia para o painel local (ignora silenciosamente se o painel não estiver no ar) */
+    var payload = {};
+    data.forEach(function (valor, chave) { payload[chave] = String(valor).trim(); });
+    fetch('/api/solicitacoes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function () {});
+
     var url = 'https://wa.me/' + WHATSAPP +
       '?text=' + encodeURIComponent(linhas.join('\n'));
 

@@ -17,6 +17,10 @@ mazzini-executive-site/
 ├── index.html          # Estrutura semântica das 10 seções
 ├── styles.css          # Design system (paleta, tipografia, componentes, responsivo)
 ├── script.js           # Menu, scroll-spy, reveal, FAQ e formulário → WhatsApp
+├── server.js           # Servidor local (site + API do painel, sem dependências)
+├── painel.html         # Painel de solicitações (área restrita, /painel)
+├── painel.css          # Estilos do painel
+├── painel.js           # Login, lista, status, notas e senha
 ├── wrangler.jsonc      # Configuração do Cloudflare Pages
 ├── README.md
 └── assets/
@@ -24,6 +28,20 @@ mazzini-executive-site/
     ├── img/            # Fotos processadas (jpg + webp, múltiplas larguras)
     └── svg/            # Logos (principal, secundário, circular × cores)
 ```
+
+## Painel de solicitações (modo local)
+
+```powershell
+node server.js
+# Site:   http://localhost:8090
+# Painel: http://localhost:8090/painel   (senha inicial: mazzini2026)
+```
+
+- O formulário do site envia a solicitação para a API **e** abre o WhatsApp como antes.
+- O painel mostra as solicitações com status (novo/contatado/atendido/cancelado), nota interna, busca, filtros e botão de resposta no WhatsApp.
+- Dados ficam em `data/solicitacoes.json` (ignorado pelo git); senha em `painel-config.json` (também ignorado) — troque em "Alterar senha".
+- A sessão dura 30 dias; a API tem limite de tentativas por IP.
+- Para publicar o site no Cloudflare, exclua `painel.*`, `server.js` e `data/` do deploy (ou use um diretório de build separado).
 
 ## Publicação (Cloudflare Pages)
 

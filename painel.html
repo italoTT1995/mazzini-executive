@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel · Mazzini Executive</title>
+  <meta name="theme-color" content="#3B0D17">
+  <link rel="icon" href="assets/svg/logo-circular-vinho.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/tiffany-laurence.regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <main class="tela-login" id="telaLogin">
+    <div class="login-card">
+      <img src="assets/svg/logo-principal-vinho.svg" alt="Mazzini Executive" class="login-logo" width="220" height="130">
+      <p class="eyebrow">Área restrita</p>
+      <h1>Painel de solicitações</h1>
+      <form id="formLogin" novalidate>
+        <label class="campo">
+          <span>Senha</span>
+          <input type="password" id="senhaLogin" autocomplete="current-password" required placeholder="••••••••">
+        </label>
+        <button type="submit" class="btn btn-wine">Entrar</button>
+        <p class="erro" id="loginErro" role="alert"></p>
+      </form>
+      <a class="login-voltar" href="/">← Voltar ao site</a>
+    </div>
+  </main>
+
+  <!-- ===================== APP ===================== -->
+  <div class="app" id="telaApp" hidden>
+
+    <header class="app-header">
+      <div class="app-header-inner">
+        <a href="/" class="app-brand" title="Ver site">
+          <img src="assets/svg/logo-secundario-offwhite.svg" alt="Mazzini Executive" width="190" height="32">
+        </a>
+        <div class="app-acoes">
+          <button type="button" class="btn-mini" id="btnAtualizar">Atualizar</button>
+          <button type="button" class="btn-mini" id="btnSenha">Alterar senha</button>
+          <button type="button" class="btn-mini btn-mini-sair" id="btnSair">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- resumo -->
+      <section class="stats" aria-label="Resumo">
+        <div class="stat"><span class="stat-num" id="stTotal">0</span><span class="stat-rot">Total</span></div>
+        <div class="stat stat-novo"><span class="stat-num" id="stNovos">0</span><span class="stat-rot">Novos</span></div>
+        <div class="stat"><span class="stat-num" id="stHoje">0</span><span class="stat-rot">Hoje</span></div>
+        <div class="stat"><span class="stat-num" id="stSemana">0</span><span class="stat-rot">7 dias</span></div>
+      </section>
+
+      <!-- filtros -->
+      <section class="filtros" aria-label="Filtros">
+        <div class="chips" id="chips" role="tablist">
+          <button class="chip ativo" data-filtro="todos">Todas</button>
+          <button class="chip" data-filtro="novo">Novas</button>
+          <button class="chip" data-filtro="contatado">Contatadas</button>
+          <button class="chip" data-filtro="atendido">Atendidas</button>
+          <button class="chip" data-filtro="cancelado">Canceladas</button>
+        </div>
+        <input type="search" class="busca" id="busca" placeholder="Buscar nome, rota, voo…" aria-label="Buscar solicitações">
+      </section>
+
+      <!-- lista -->
+      <section class="lista" id="lista" aria-live="polite"></section>
+
+      <p class="vazio" id="vazio" hidden>
+        Nenhuma solicitação por aqui ainda.<br>
+        <span>As solicitações enviadas pelo formulário do site aparecem nesta lista.</span>
+      </p>
+
+      <p class="erro-geral" id="erroGeral" role="alert" hidden></p>
+    </main>
+  </div>
+
+  <!-- ===================== MODAL SENHA ===================== -->
+  <div class="overlay" id="modalSenha" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+      <h2 id="tituloModal">Alterar senha</h2>
+      <form id="formSenha" novalidate>
+        <label class="campo"><span>Senha atual</span>
+          <input type="password" id="senhaAtual" autocomplete="current-password" required>
+        </label>
+        <label class="campo"><span>Nova senha</span>
+          <input type="password" id="senhaNova" autocomplete="new-password" required minlength="6" placeholder="mínimo 6 caracteres">
+        </label>
+        <label class="campo"><span>Confirmar nova senha</span>
+          <input type="password" id="senhaConf" autocomplete="new-password" required minlength="6">
+        </label>
+        <p class="erro" id="senhaErro" role="alert"></p>
+        <div class="modal-acoes">
+          <button type="button" class="btn btn-escuro" id="btnFecharModal">Cancelar</button>
+          <button type="submit" class="btn btn-wine">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="painel.js" defer></script>
+</body>
+</html>

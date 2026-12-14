@@ -1,0 +1,9 @@
+{
+  "name": "mazzini-executive-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional + painel local de solicitações da Mazzini Executive",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
