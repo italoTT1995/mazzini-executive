@@ -4,27 +4,16 @@
    ============================================================ */
 
 @font-face {
-  font-family: 'Tiffany';
-  src: url('assets/fonts/tiffany-laurence.regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'EditorNote';
+  src: url('assets/fonts/editorsnote-thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Satoshi';
-  src: url('assets/fonts/Satoshi-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Satoshi';
-  src: url('assets/fonts/Satoshi-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Satoshi';
-  src: url('assets/fonts/Satoshi-700.woff2') format('woff2');
-  font-weight: 700;
+  src: url('assets/fonts/satoshi-variable.woff2') format('woff2');
+  font-weight: 300 900;
   font-display: swap;
 }
 
@@ -44,7 +33,7 @@
   --verde: #2F6B4F;
   --azul: #3E5C76;
   --vermelho: #A63A3A;
-  --fonte-titulo: 'Tiffany', Georgia, serif;
+  --fonte-titulo: 'EditorNote', Georgia, 'Times New Roman', serif;
   --fonte-texto: 'Satoshi', system-ui, sans-serif;
 }
 

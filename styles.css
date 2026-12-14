@@ -2,39 +2,29 @@
    MAZZINI EXECUTIVE — styles.css
    Paleta: Vinho #3B0D17 · Off-White #F5F1E8 · Grafite #2A2F36
             Taupe #A79B8E · Cinza #7B8288 · Dourado #C2A36B
-   Tipografia: Tiffany Laurence (títulos) · Glamour (destaque)
-                Satoshi (textos)
+   Tipografia: Editor's Note Thin (títulos) · Editor's Note Italic (destaque)
+                Satoshi Variable (textos)
    ============================================================ */
 
 /* ---------- Fontes locais ---------- */
 @font-face {
-  font-family: 'Tiffany';
-  src: url('assets/fonts/tiffany-laurence.regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'EditorNote';
+  src: url('assets/fonts/editorsnote-thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Glamour';
-  src: url('assets/fonts/Glamour.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Satoshi';
-  src: url('assets/fonts/Satoshi-400.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'EditorNote';
+  src: url('assets/fonts/editorsnote-thin-italic.woff2') format('woff2');
+  font-weight: 100;
+  font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Satoshi';
-  src: url('assets/fonts/Satoshi-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Satoshi';
-  src: url('assets/fonts/Satoshi-700.woff2') format('woff2');
-  font-weight: 700;
+  src: url('assets/fonts/satoshi-variable.woff2') format('woff2');
+  font-weight: 300 900;
   font-display: swap;
 }
 
@@ -52,8 +42,8 @@
   --texto: #2A2F36;
   --texto-suave: #5C6168;
   --borda: rgba(42, 47, 54, 0.14);
-  --fonte-titulo: 'Tiffany', 'Playfair Display', Georgia, serif;
-  --fonte-script: 'Glamour', 'Tiffany', cursive;
+  --fonte-titulo: 'EditorNote', Georgia, 'Times New Roman', serif;
+  --fonte-script: 'EditorNote', Georgia, serif;
   --fonte-texto: 'Satoshi', 'Inter', system-ui, sans-serif;
   --container: 1160px;
   --header-h: 76px;
@@ -81,7 +71,7 @@ figure { margin: 0; }
 .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
 .container.narrow { max-width: 880px; }
 
-.script { font-family: var(--fonte-script); font-weight: 400; }
+.script { font-family: var(--fonte-script); font-style: italic; font-weight: 100; }
 .vinho { color: var(--vinho); }
 .gold { color: var(--dourado-claro); }
 
